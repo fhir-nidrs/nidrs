@@ -32,7 +32,7 @@ Description:    "此診斷報告-DiagnosticReport NIDRS Profile說明本IG如何
 * subject ^short = "個案資料"
 * result ^short = "流行病學資料（職業/旅遊史/動物接觸史/暴露史）"
 * performer ^short = "診斷醫師"
-* . obeys nidrs-date-diagnose-reported and nidrs-date-reported-phb
+* . obeys nidrs-date-diagnose-reported and nidrs-date-reported-phb and nidrs-date-diagnose-phbReceived
 * effectiveDateTime obeys nidrs-date
 * issued obeys nidrs-date and nidrs-date-reported
 * extension[phbReceivedDay].valueDateTime obeys nidrs-date

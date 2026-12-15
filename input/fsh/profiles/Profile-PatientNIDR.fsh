@@ -85,7 +85,7 @@ Description:    "此個案資料-Patient NIDRS Profile說明本IG如何進一步
 * deceasedDateTime.extension[death-reason-other] ^short = "死亡原因其他"
 * extension[org] ^short = "人口密集機構"
 * extension[residence-type] ^short = "非本國籍居民身份"
-* . obeys nidrs-nationality and nidrs-deceased and nidrs-patient-gender-match
+* . obeys nidrs-nationality and nidrs-deceased and nidrs-patient-gender-match and nidrs-date-birth-deceased
 * identifier[residentNumber] obeys nidrs-resident-number
 * deceasedDateTime obeys nidrs-date and nidrs-death-reason
 * birthDate obeys nidrs-date

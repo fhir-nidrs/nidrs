@@ -74,3 +74,45 @@ Description:    "病患動向(class)為轉院(transfer)，但未填轉至院所�
 Expression:     "class.code = 'transfer' implies hospitalization.destination.exists() and period.end.exists()"
 Severity:       #error
 
+
+
+Invariant:      nidrs-has-animal-history
+Description:    "若通報疾病ID(Condition.code)為德國麻疹(056)、麻疹(055)、急性病毒性D型肝炎(070d)、腸病毒感染併發重症(0749)，則不可填動物接觸史(ObservationAnimalExposure)。"
+Severity:       #error
+Expression:     "Bundle.entry.resource.ofType(Condition).code.coding.where(code = '056' or code = '055' or code = '070d' or code = '0749').exists() implies Bundle.entry.resource.ofType(Observation).where(code.coding.code = 'animalExposure').empty()"
+
+
+Invariant:     nidrs-date-birth-diagnose
+Description:   "出生日期(Patient.birthDate)不得晚於診斷日期(DiagnosticReport.effectiveDateTime)。"
+Expression:    "Bundle.entry.resource.ofType(Patient).birthDate <= Bundle.entry.resource.ofType(DiagnosticReport).effective.ofType(dateTime)"
+Severity:      #error
+
+Invariant:     nidrs-date-birth-reported
+Description:   "出生日期(Patient.birthDate)不得晚於報告日期(DiagnosticReport.issued)。"
+Expression:    "Bundle.entry.resource.ofType(Patient).birthDate.toString().substring(0, 10) <= Bundle.entry.resource.ofType(DiagnosticReport).issued.toString().substring(0, 10)"
+Severity:      #error
+
+Invariant:     nidrs-date-birth-phbReceived
+Description:   "出生日期(Patient.birthDate)不得晚於衛生局收到日(DiagnosticReport.extension[phbReceivedDay])。"
+Expression:    "Bundle.entry.resource.ofType(Patient).birthDate <= Bundle.entry.resource.ofType(DiagnosticReport).extension.where(url = 'https://cdc.gov.tw/nidrs/StructureDefinition/extension-phbReceivedDay').value.ofType(dateTime)"
+Severity:      #error
+
+Invariant:     nidrs-date-sick-reported
+Description:   "發病日期(Condition.onsetDateTime)不得晚於報告日期(DiagnosticReport.issued)。"
+Expression:    "Bundle.entry.resource.ofType(Condition).onset.ofType(dateTime).toString().substring(0, 10) <= Bundle.entry.resource.ofType(DiagnosticReport).issued.toString().substring(0, 10)"
+Severity:      #error
+
+Invariant:     nidrs-date-sick-phbReceived
+Description:   "發病日期(Condition.onsetDateTime)不得晚於衛生局收到日(DiagnosticReport.extension[phbReceivedDay])。"
+Expression:    "Bundle.entry.resource.ofType(Condition).onset.ofType(dateTime) <= Bundle.entry.resource.ofType(DiagnosticReport).extension.where(url = 'https://cdc.gov.tw/nidrs/StructureDefinition/extension-phbReceivedDay').value.ofType(dateTime)"
+Severity:      #error
+
+Invariant:     nidrs-date-diagnose-phbReceived
+Description:   "診斷日期(DiagnosticReport.effectiveDateTime)不得晚於衛生局收到日(DiagnosticReport.extension[phbReceivedDay])。"
+Expression:    "effective.ofType(dateTime) <= extension.where(url = 'https://cdc.gov.tw/nidrs/StructureDefinition/extension-phbReceivedDay').value.ofType(dateTime)"
+Severity:      #error
+
+Invariant:     nidrs-date-birth-deceased
+Description:   "出生日期(Patient.birthDate)不得晚於死亡日期(Patient.deceasedDateTime)。"
+Expression:    "deceased.ofType(dateTime).exists() implies birthDate <= deceased.ofType(dateTime)"
+Severity:      #error

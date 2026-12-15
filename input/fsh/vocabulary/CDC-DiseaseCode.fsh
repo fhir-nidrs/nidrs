@@ -751,9 +751,9 @@ Description: "臺灣衛生福利部疾病管制署「疾病」代碼，代碼出
 * #HANTA ^property[1].code = #transmissionRoute
 * #HANTA ^property[1].valueString = "空氣或飛沫傳染"
 
-* #NIPAH "立百病毒感染症"
+* #NIPAH "立百病毒感染症(重點監視項目)"
   * ^designation[0].language = #zh
-  * ^designation[0].value = "立百病毒感染症"
+  * ^designation[0].value = "立百病毒感染症(重點監視項目)"
 * #NIPAH ^property[0].code = #diseaseCategory
 * #NIPAH ^property[0].valueString = "重點監視項目"
 * #NIPAH ^property[1].code = #transmissionRoute
