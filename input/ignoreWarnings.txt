@@ -60,3 +60,6 @@ This element does not match any known slice defined in the profile https://cdc.g
 
 # 此條件可能回傳多個集合，但已限制可填次數故不影響驗證。（WARNING後方的 藍色字樣(1uses) 是指WARNING在此Profile中有被使用到）
 % The left side is inherently a collection%
+
+# 參考HL7 Occupational Data for Health (ODH) IG 之 Past Or Present Job Profile 設計，此提示訊息不影響實作與實際代碼驗證。（INFORMATION後方的 藍色字樣(1uses) 是指INFORMATION在此Profile中有被使用到）
+% The profile fixes the LOINC code 11341-5, which is for a point in time (Pt), but only allows a Period for effective[x]%

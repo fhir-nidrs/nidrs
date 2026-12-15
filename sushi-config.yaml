@@ -59,6 +59,7 @@ pages:
 parameters:
   default-version: false
   apply-version: false
+  no-expansions-files: true
 
     
 
