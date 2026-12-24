@@ -18,6 +18,7 @@
 * [HL7 + CDC - 病患動向值集](ValueSet-hospitalized.html)
 * [CDC-病患動向值集](ValueSet-cdc-hospitalized.html)
 * [HL7 + CDC-旅遊地區值集](ValueSet-travel-area.html)
+* [SCT + CDC-旅遊類型值集](ValueSet-travel-type.html)
 * [CDC-旅遊類型值集](ValueSet-cdc-travel-type.html)
 * [CDC-動物代碼值集](ValueSet-cdc-animal.html)
 * [CDC-疾病代碼值集](ValueSet-cdc-disease-code.html)
@@ -50,3 +51,4 @@
 * [CDC-婚姻狀況對應HL7 Marital Status Codes](ConceptMap-cdc-marital-status.html)
 * [CDC-病患動向對應HL7 ActCode](ConceptMap-hl7-cdc-hospitalized.html)
 * [CDC-職業代碼對應臺灣壽險公會傷害保險個人職業分類表及臺灣勞動部職業標準分類](ConceptMap-hl7-cdc-occupation.html)
+* [CDC-旅遊類型對應SNOMED CT Code](ConceptMap-sct-cdc-travel-type.html)

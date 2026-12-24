@@ -55,3 +55,6 @@ Best Practice Recommendation: In general, all observations should have an effect
 
 # 參考HL7 Occupational Data for Health (ODH) IG 之 Past Or Present Job Profile 設計，此提示訊息不影響實作與實際代碼驗證。（INFORMATION後方的 藍色字樣(1uses) 是指INFORMATION在此Profile中有被使用到）
 % The profile fixes the LOINC code 11341-5, which is for a point in time (Pt), but only allows a Period for effective[x]%
+
+# SNOMED CT 代碼由 Terminology Server 提供，IG Publisher 基於效能考量，未逐一驗證 ConceptMap 中的目標代碼。此為驗證工具之運作機制，非 IG 定義錯誤，故予以抑制。
+Target Code System http://snomed.info/sct is only supported on the terminology server, so the target codes are not validated for performance reasons

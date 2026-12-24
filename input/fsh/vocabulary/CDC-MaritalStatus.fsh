@@ -31,6 +31,7 @@ Description: "HL7-婚姻狀況值集"
 * ^version = "0.1.0"
 * ^experimental = false
 * http://terminology.hl7.org/CodeSystem/v3-MaritalStatus#U
+* http://terminology.hl7.org/CodeSystem/v3-MaritalStatus#S
 * http://terminology.hl7.org/CodeSystem/v3-MaritalStatus#M
 * http://terminology.hl7.org/CodeSystem/v3-MaritalStatus#W
 * http://terminology.hl7.org/CodeSystem/v3-MaritalStatus#D
@@ -50,14 +51,18 @@ Usage: #definition
 * description = "此對應表為臺灣衛生福利部疾病管制署「婚姻狀況」對應HL7，供實作者於撰寫程式以自動化對應或轉代碼時使用。"
 * sourceCanonical = "https://cdc.gov.tw/nidrs/ValueSet/cdc-marital-status"
 * targetCanonical = "https://cdc.gov.tw/nidrs/ValueSet/marital-status"
+
 * group[0].source = "https://cdc.gov.tw/nidrs/CodeSystem/cdc-marital-status"
 * group[=].sourceVersion = "0.1.0"
 * group[=].target = "http://terminology.hl7.org/CodeSystem/v3-MaritalStatus"
-* group[=].targetVersion = "5.0.0"
+* group[=].targetVersion = "2.1.0"
+
 * group[=].element[0].code = #1
 * group[=].element[=].display = "未婚"
-* group[=].element[=].target.code = #U
-* group[=].element[=].target.equivalence = #equal
+* group[=].element[=].target[0].code = #U
+* group[=].element[=].target[0].equivalence = #wider
+* group[=].element[=].target[1].code = #S
+* group[=].element[=].target[1].equivalence = #equivalent
 * group[=].element[+].code = #2
 * group[=].element[=].display = "已婚"
 * group[=].element[=].target.code = #M

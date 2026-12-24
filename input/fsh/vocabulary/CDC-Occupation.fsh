@@ -369,6 +369,8 @@ Description: "臺灣衛生福利部疾病管制署「職業」代碼，代碼出
 * #63 "不詳"
   * ^designation[0].language = #zh
   * ^designation[0].value = "不詳"
+  * ^property[0].code = #inactive
+  * ^property[0].valueBoolean = true
 
 * #64 "防疫旅宿相關工作人員"
   * ^designation[0].language = #zh
@@ -447,6 +449,11 @@ Usage: #definition
 * group[=].element[+].code = #41
 * group[=].element[=].display = "畜牧業人員"
 * group[=].element[=].target.code = #01020020
+* group[=].element[=].target.equivalence = #equivalent
+
+* group[=].element[+].code = #62
+* group[=].element[=].display = "無業"
+* group[=].element[=].target.code = #17000050
 * group[=].element[=].target.equivalence = #equivalent
 
 // ============================================================
@@ -596,14 +603,6 @@ Usage: #definition
 
 * group[=].element[+].code = #53
 * group[=].element[=].display = "矯正機關戒護人員或收容人"
-* group[=].element[=].target.equivalence = #unmatched
-
-* group[=].element[+].code = #62
-* group[=].element[=].display = "無業"
-* group[=].element[=].target.equivalence = #unmatched
-
-* group[=].element[+].code = #63
-* group[=].element[=].display = "不詳"
 * group[=].element[=].target.equivalence = #unmatched
 
 * group[=].element[+].code = #64
